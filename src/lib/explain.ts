@@ -49,7 +49,7 @@ export function mapReasonCode(decision: Decision): ReasonCode {
   if (r.startsWith("Time must be within")) return "out_of_range";
   if (r.startsWith("End time must be after start time")) return "invalid_interval";
   if (r.startsWith("Start time must be after the current time")) return "past_time";
-  if (r.startsWith("Bookings cannot exceed")) return "too_long";
+  if (r.startsWith("Bookings cannot exceed") || r.startsWith("Booking duration is")) return "too_long";
   if (r.startsWith("Please select a room")) return "no_room";
   if (r.includes("currently blocked")) return "blocked";
   if (r.startsWith("Overlaps existing booking")) return "overlap";
