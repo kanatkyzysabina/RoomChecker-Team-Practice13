@@ -7,6 +7,22 @@ describe("checkAvailability", () => {
   let bookings: Booking[];
   const currentTime = 540; // 09:00
 
+  it("rejects a 121-minute booking with actionable feedback (Issue #2)", () => {
+    const result = checkAvailability(
+      { start: 720, end: 841, roomId: "r1", currentTime },
+      rooms,
+      bookings,
+    );
+
+    expect(result.status).toBe("unavailable");
+
+    if (result.status === "unavailable") {
+      expect(result.reason).toContain("121 minutes");
+      expect(result.reason).toContain("120 minutes");
+      expect(result.reason).toContain("Please choose a shorter interval");
+    }
+  });
+
   beforeEach(() => {
     // Fresh fixtures for every test
     rooms = [
@@ -65,7 +81,7 @@ describe("checkAvailability", () => {
     const result = checkAvailability({ start: 720, end: 841, roomId: "r1", currentTime }, rooms, bookings);
     expect(result).toEqual({ 
       status: "unavailable", 
-      reason: "Bookings cannot exceed 120 minutes. Selected: 121 min." 
+      reason: "Booking duration is 121 minutes. The maximum allowed is 120 minutes. Please choose a shorter interval.",
     });
   });
 
